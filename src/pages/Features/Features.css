@@ -1,0 +1,364 @@
+/* Shared styles for FORENSIQ Feature Workspaces (#1–#11) */
+
+/* Contradiction Detective (#1) */
+.fq-conflict-card {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.fq-conflict-card.open {
+  border-color: var(--status-danger-border);
+}
+
+.fq-conflict-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.fq-conflict-head:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.fq-conflict-body {
+  border-top: 1px solid var(--border-subtle);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fq-source-box {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.fq-source-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-teal-hover);
+  margin-bottom: 6px;
+}
+
+.fq-resolution-bar {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid var(--status-success-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Missing Evidence Detector (#2) */
+.fq-missing-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1.3fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+.fq-step-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.fq-step-btn.active {
+  background-color: var(--accent-teal-soft);
+  border-color: var(--accent-teal-border);
+  color: var(--text-primary);
+}
+
+.fq-step-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Alternative Explanation Generator (#3) */
+.fq-hypothesis-card {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.fq-hypothesis-card.tone-danger {
+  border-color: var(--status-danger-border);
+}
+
+.fq-hypothesis-card.tone-warning {
+  border-color: var(--status-warning-border);
+}
+
+.fq-hypothesis-card.tone-success {
+  border-color: var(--status-success-border);
+}
+
+.fq-hypothesis-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-default);
+}
+
+.fq-score-big {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Digital Evidence DNA (#4) */
+.fq-dna-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.fq-chain-block {
+  position: relative;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fq-chain-connector {
+  width: 2px;
+  height: 16px;
+  background: linear-gradient(to bottom, var(--accent-teal), var(--accent-indigo));
+  margin: 0 auto;
+}
+
+/* Forensic Time Machine (#5) */
+.fq-tm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 16px;
+  align-items: start;
+}
+
+.fq-swimlane-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  overflow-x: auto;
+}
+
+.fq-lane-row {
+  display: grid;
+  grid-template-columns: 128px minmax(360px, 1fr);
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.fq-lane-row:last-child {
+  border-bottom: none;
+}
+
+.fq-lane-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  padding-right: 10px;
+}
+
+.fq-lane-track {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.fq-lane-dot-btn {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-app);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transition-fast);
+}
+
+.fq-lane-dot-btn:hover,
+.fq-lane-dot-btn.selected {
+  transform: translateX(-50%) scale(1.3);
+  border-color: #ffffff;
+}
+
+.fq-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: rgba(125, 211, 252, 0.72);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+  pointer-events: none;
+}
+
+/* Privacy Guardian (#7) */
+.fq-privacy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+
+.fq-doc-text {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.fq-entity-token {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+
+/* Report Diff (#10) */
+.fq-diff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 260px;
+  gap: 14px;
+  align-items: start;
+}
+
+.fq-diff-line {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.fq-diff-line.added {
+  background-color: rgba(34, 197, 94, 0.14);
+  color: #bbf7d0;
+}
+
+.fq-diff-line.deleted {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #fecaca;
+}
+
+.fq-diff-line.modified {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+}
+
+/* Multilingual Report Translator (#11) */
+.fq-translator-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.fq-paper-preview {
+  background-color: var(--bg-document-paper);
+  color: var(--text-document-ink);
+  border-radius: var(--radius-sm);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 290px;
+}
+
+.fq-paper-preview h4 {
+  color: var(--text-document-ink);
+  font-size: 1rem;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.fq-paper-preview p {
+  color: var(--text-document-muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+/* Case Handover (#9) */
+.fq-handover-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1.3fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .fq-missing-grid,
+  .fq-diff-grid,
+  .fq-translator-grid,
+  .fq-handover-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .fq-tm-grid,
+  .fq-privacy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

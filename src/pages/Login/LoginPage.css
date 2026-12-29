@@ -1,0 +1,285 @@
+.fq-login-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(93, 163, 163, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 50%, rgba(109, 93, 252, 0.08), transparent 50%),
+    var(--bg-app);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+}
+
+.fq-login-shell {
+  width: 100%;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.fq-login-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 32px;
+}
+
+.fq-login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.fq-login-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-indigo));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow-teal);
+}
+
+.fq-login-brand-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.fq-login-heading {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.fq-login-subheading {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.fq-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fq-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fq-input-icon-left {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.fq-input-icon-wrap .fq-input {
+  padding-left: 38px;
+  padding-right: 40px;
+  height: 44px;
+}
+
+.fq-pw-toggle {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+}
+
+.fq-pw-toggle:hover {
+  color: var(--text-primary);
+}
+
+.fq-login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-xs);
+}
+
+.fq-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.fq-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--accent-teal-hover);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.fq-link-btn:hover {
+  text-decoration: underline;
+}
+
+.fq-login-hint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Right Visual Panel (matches FORTIX reference screenshot) */
+.fq-login-visual {
+  background: radial-gradient(circle at 50% 42%, rgba(93, 163, 163, 0.2), rgba(15, 21, 38, 0.92) 60%),
+    var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 32px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.fq-radar-wrap {
+  position: relative;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fq-radar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(93, 163, 163, 0.2);
+}
+
+.fq-radar-ring-1 {
+  width: 112px;
+  height: 112px;
+  border-color: rgba(93, 163, 163, 0.35);
+}
+
+.fq-radar-ring-2 {
+  width: 176px;
+  height: 176px;
+}
+
+.fq-radar-ring-3 {
+  width: 238px;
+  height: 238px;
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.fq-radar-core {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(93, 163, 163, 0.52), rgba(20, 42, 56, 0.95));
+  border: 1px solid var(--accent-teal-border);
+  box-shadow: 0 0 36px rgba(93, 163, 163, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6f7f7;
+}
+
+.fq-orbit-node {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.fq-login-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fq-login-check-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(20, 27, 46, 0.78);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+}
+
+.fq-login-check-pill svg {
+  color: var(--accent-teal-hover);
+  flex-shrink: 0;
+}
+
+.fq-login-trust-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fq-trust-tile {
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(11, 16, 29, 0.7);
+  border: 1px solid var(--border-subtle);
+}
+
+.fq-trust-title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fq-trust-sub {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .fq-login-shell {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+  }
+
+  .fq-login-left {
+    padding: 20px 12px;
+  }
+
+  .fq-login-visual {
+    display: none;
+  }
+}
