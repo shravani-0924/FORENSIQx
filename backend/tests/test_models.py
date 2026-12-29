@@ -1,3 +1,4 @@
+
 """Phase 3 tests: SQLAlchemy models, constraints, relationships, transactions, and migrations."""
 
 from __future__ import annotations
@@ -152,7 +153,6 @@ def test_foreign_key_integrity_enforced_on_sqlite(db_session):
     db_session.add(evd)
     db_session.commit()
 
-    # ON DELETE RESTRICT prevents deleting a case that still owns evidence records.
     db_session.delete(valid_case)
     with pytest.raises(IntegrityError):
         db_session.commit()
@@ -249,7 +249,6 @@ def test_case_report_relationships_and_version_history(db_session):
     assert v2.parent_report.id == v1.id
     assert len(v1.child_versions) == 2
 
-    # Duplicate (case_id, report_type, language, version) must fail.
     dup = GeneratedReport(
         case_id=case.id,
         report_title="Duplicate v1",
@@ -371,7 +370,7 @@ def test_audit_log_creation_and_secret_redaction(db_session):
 
 def test_utc_timestamp_normalization(db_session):
     ist = timezone(timedelta(hours=5, minutes=30))
-    local_time = datetime(2026, 12, 29, 15, 30, 0, tzinfo=ist)  # 10:00:00 UTC
+    local_time = datetime(2026, 12, 29, 15, 30, 0, tzinfo=ist)
 
     user = _make_user()
     user.last_login_at = local_time
@@ -393,7 +392,7 @@ def test_transaction_rollback_leaves_no_partial_writes(db_session):
     bad_case = InvestigationCase(
         case_number="CASE-RB-0001",
         title="Rolled Back Case",
-        created_by_id=uuid.uuid4(),  # invalid FK
+        created_by_id=uuid.uuid4(),
     )
     db_session.add(bad_case)
     with pytest.raises(IntegrityError):
@@ -444,21 +443,28 @@ def test_migration_upgrade_and_downgrade_cycle(tmp_path):
         "mfa_recovery_codes",
         "revoked_tokens",
         "password_reset_tokens",
+        "case_handovers",
     }
 
     with mig_app.app_context():
         migrate_upgrade(revision="head")
+
         engine = create_engine(db_url)
         try:
             tables = set(inspect(engine).get_table_names())
             assert expected_tables.issubset(tables)
+
             with engine.connect() as conn:
-                rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert rev == "43dae75d2737"
+                rev = conn.execute(
+                    text("SELECT version_num FROM alembic_version")
+                ).scalar_one()
+
+            assert rev == "8a1b2c3d4e5f"
         finally:
             engine.dispose()
 
         migrate_downgrade(revision="base")
+
         engine = create_engine(db_url)
         try:
             tables_after_down = set(inspect(engine).get_table_names())
@@ -467,6 +473,7 @@ def test_migration_upgrade_and_downgrade_cycle(tmp_path):
             engine.dispose()
 
         migrate_upgrade(revision="head")
+
         engine = create_engine(db_url)
         try:
             tables_after_reup = set(inspect(engine).get_table_names())
