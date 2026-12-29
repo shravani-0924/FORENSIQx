@@ -1,3 +1,4 @@
+
 """SQLAlchemy relational models for FORENSIQx."""
 
 from app.models.analysis import ANALYSIS_REVIEW_STATUSES, ForensicAnalysisResult
@@ -19,6 +20,7 @@ from app.models.evidence import (
     EvidenceMetadata,
     EvidenceRecord,
 )
+from app.models.handover import CaseHandover, HandoverStatus
 from app.models.report import (
     REPORT_STATUSES,
     SUPPORTED_REPORT_LANGUAGES,
@@ -35,12 +37,14 @@ __all__ = [
     "AuditLog",
     "CASE_PRIORITIES",
     "CASE_STATUSES",
+    "CaseHandover",
     "EVIDENCE_STATUSES",
     "EvidenceIntegrityCheck",
     "EvidenceMetadata",
     "EvidenceRecord",
     "ForensicAnalysisResult",
     "GeneratedReport",
+    "HandoverStatus",
     "INTEGRITY_STATUSES",
     "InvestigationCase",
     "JSONB_COMPAT",
@@ -60,3 +64,4 @@ __all__ = [
     "User",
     "utc_now",
 ]
+
